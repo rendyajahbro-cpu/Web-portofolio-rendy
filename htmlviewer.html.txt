@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portfolio | Abdul Majid Rendy Ramdani</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper Slider -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        brand: '#a3e635', /* Lime Green */
+                        dark: '#111827',
+                        light: '#f9fafb'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- ATMOSPHERIC --- */
+        #lightning-flash {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; opacity: 0; pointer-events: none; z-index: 100;
+        }
+        @keyframes flashEffect { 0% { opacity: 0; } 15% { opacity: 0.2; } 25% { opacity: 0; } 30% { opacity: 0.3; } 100% { opacity: 0; } }
+        .do-flash { animation: flashEffect 0.6s ease-out; }
+
+        .rain-drop {
+            position: fixed; width: 1px; height: 35px;
+            background: rgba(163, 230, 53, 0.1); pointer-events: none; z-index: 1;
+        }
+
+        /* --- SLANTED SHINE EFFECT (LIKE VIDEO) --- */
+        .shine-card {
+            position: relative; z-index: 1; overflow: hidden;
+            border-radius: 2rem; background: white;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .shine-card.dark-card { background: #111827; border: none; }
+        
+        .shine-card::before {
+            content: ''; position: absolute;
+            top: -150%; left: -150%; width: 50%; height: 400%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255, 0.6), transparent);
+            transform: rotate(45deg);
+            animation: shine-sweep var(--speed, 3s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            z-index: 1; pointer-events: none;
+        }
+        @keyframes shine-sweep {
+            0% { left: -150%; top: -150%; }
+            100% { left: 250%; top: 250%; }
+        }
+
+        /* --- PHYSICS SOCCER BALLS --- */
+        #ball-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 60; overflow: hidden;
+        }
+        .soccer-ball {
+            position: absolute; width: 60px; height: 60px; font-size: 50px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: grab; pointer-events: auto; user-select: none;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+            touch-action: none;
+        }
+        .soccer-ball:active { cursor: grabbing; }
+
+        /* --- SLIDER --- */
+        .swiper { width: 100%; padding-bottom: 70px !important; }
+        .swiper-pagination { bottom: 10px !important; }
+        .swiper-pagination-bullet-active { background: #a3e635 !important; width: 25px; border-radius: 5px; }
+        .swiper-slide img { width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-white text-dark font-sans antialiased selection:bg-brand selection:text-dark overflow-x-hidden relative">
+
+    <div id="lightning-flash"></div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="w-full border-b border-gray-100 bg-white/90 backdrop-blur-md sticky top-0 z-50 transition-all">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-tighter">Rendy<span class="text-brand">.</span></a>
+            <ul class="hidden md:flex space-x-8 font-medium">
+                <li><a href="#" class="hover:text-brand transition-colors">Home</a></li>
+                <li><a href="#services" class="hover:text-brand transition-colors">Services</a></li>
+                <li><a href="#portfolio" class="hover:text-brand transition-colors">Portfolio</a></li>
+            </ul>
+            <a href="https://wa.me/6285141220521" target="_blank" class="border-2 border-dark px-5 py-2 rounded-full font-semibold hover:bg-brand transition-all">Start Collaboration</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-6 py-20 flex flex-col-reverse md:flex-row items-center justify-between gap-12 relative min-h-[600px]">
+        <!-- Area Bola Interaktif -->
+        <div id="ball-container"></div>
+
+        <div class="md:w-1/2 space-y-6" data-aos="fade-right">
+            <div class="inline-block px-4 py-2 bg-light rounded-full border border-gray-200 text-sm font-semibold text-gray-600 shadow-sm">
+                <i class="fa-solid fa-handshake text-brand mr-2"></i> Trusted Virtual Assistant
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold leading-tight">
+                Social Media Specialist & <br><span class="relative z-10">Marketer.<span class="absolute bottom-2 left-0 w-full h-4 bg-brand -z-10 rounded-sm"></span></span>
+            </h1>
+            <p class="text-gray-500 text-lg leading-relaxed">Hi, I'm Rendy. I handle daily operations, build scalable CRM systems, and execute clear content strategies for your brand.</p>
+            <div class="flex items-center space-x-5 pt-4">
+                <a href="https://www.instagram.com/rendy_ramdani87" target="_blank" class="w-12 h-12 flex items-center justify-center bg-light border border-gray-200 rounded-full hover:bg-brand transition-all text-xl shadow-sm"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/abdul-majid-rendy-ramdani-905624406" target="_blank" class="w-12 h-12 flex items-center justify-center bg-light border border-gray-200 rounded-full hover:bg-brand transition-all text-xl shadow-sm"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+        
+        <div class="md:w-1/2 relative flex justify-center pt-8" data-aos="zoom-in">
+            <div class="w-72 h-72 md:w-96 md:h-96 bg-brand rounded-full border-4 border-dark shadow-2xl relative z-10 overflow-hidden flex justify-center">
+                <img src="https://i.postimg.cc/qMrv8htv/IMG-20260329-002019.png" class="absolute bottom-0 w-[88%] md:w-[85%] h-auto object-contain">
+            </div>
+            <div class="absolute top-14 right-8 w-72 h-72 md:w-96 md:h-96 bg-brand rounded-full -z-0 blur-3xl opacity-30 animate-pulse"></div>
+        </div>
+    </section>
+
+    <!-- STATS (Shine Effect) -->
+    <section class="max-w-6xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="shine-card dark-card p-6 text-center shadow-lg" data-aos="fade-up">
+            <div class="text-brand text-3xl font-bold mb-1">+193%</div>
+            <h4 class="text-white text-sm font-semibold">Performance</h4>
+        </div>
+        <div class="shine-card dark-card p-6 text-center shadow-lg" data-aos="fade-up" data-aos-delay="100">
+            <div class="text-brand text-3xl font-bold mb-1">7.60</div>
+            <h4 class="text-white text-sm font-semibold">ROAS</h4>
+        </div>
+        <div class="shine-card dark-card p-6 text-center shadow-lg" data-aos="fade-up" data-aos-delay="200">
+            <div class="text-brand text-3xl font-bold mb-1">9.31%</div>
+            <h4 class="text-white text-sm font-semibold">Message ROAS</h4>
+        </div>
+        <div class="shine-card dark-card p-6 text-center shadow-lg" data-aos="fade-up" data-aos-delay="300">
+            <div class="text-brand text-3xl font-bold mb-1">50%</div>
+            <h4 class="text-white text-sm font-semibold">Time Saved</h4>
+        </div>
+    </section>
+
+    <!-- SERVICES (Shine Effect) -->
+    <section id="services" class="bg-light py-20 mt-10">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold">How I Can Help You</h2>
+            <div class="w-16 h-1 bg-brand mx-auto mt-4 rounded"></div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-left">
+                <div class="shine-card p-8 shadow-md" data-aos="fade-up">
+                    <div class="w-14 h-14 bg-dark text-brand rounded-xl flex items-center justify-center text-2xl mb-6 shadow-md"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Social Strategy</h3>
+                    <p class="text-gray-500 text-sm">Automated workflows saving 50% of your time.</p>
+                </div>
+                <div class="shine-card p-8 shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-brand text-dark rounded-xl flex items-center justify-center text-2xl mb-6 shadow-md"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Paid Ads Specialist</h3>
+                    <p class="text-gray-500 text-sm">Managing Meta & Google Ads for high ROAS.</p>
+                </div>
+                <div class="shine-card p-8 shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <div class="max-w-6xl w-14 h-14 bg-dark text-brand rounded-xl flex items-center justify-center text-2xl mb-6 shadow-md"><i class="fa-solid fa-users-gear"></i></div>
+                    <h3 class="text-xl font-bold mb-3">CRM & Growth</h3>
+                    <p class="text-gray-500 text-sm">Building scalable systems to manage leads.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES (Shine Effect - 4 Grid) -->
+    <section id="portfolio" class="max-w-6xl mx-auto px-6 py-24">
+        <h2 class="text-4xl font-bold mb-14">Client Case Studies</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-white">
+            <!-- 1 -->
+            <div class="shine-card dark-card p-8 shadow-2xl" data-aos="fade-up">
+                <div class="flex justify-between items-start mb-6"><span class="px-4 py-1.5 bg-gray-800 text-brand text-xs font-bold rounded-full">Education</span><i class="fa-solid fa-graduation-cap text-brand text-2xl"></i></div>
+                <h3 class="text-2xl font-bold mb-4 text-white">Euro Education UK</h3>
+                <p class="text-gray-400 text-sm mb-8 leading-relaxed">Scaled brand presence through targeted follower growth and flows.</p>
+                <div class="flex gap-4"><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs text-gray-500 font-bold">Reach</p><p class="text-xl font-bold">204K+</p></div><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs text-gray-500 font-bold">ROAS</p><p class="text-xl font-bold text-brand">9.31%</p></div></div>
+            </div>
+            <!-- 2 -->
+            <div class="shine-card dark-card p-8 shadow-2xl" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex justify-between items-start mb-6"><span class="px-4 py-1.5 bg-gray-800 text-brand text-xs font-bold rounded-full">SaaS</span><i class="fa-solid fa-bolt text-brand text-2xl"></i></div>
+                <h3 class="text-2xl font-bold mb-4 text-white">The Running Channel</h3>
+                <p class="text-gray-400 text-sm mb-8 leading-relaxed">Built from zero paid media data to achieving a 7.60 ROAS.</p>
+                <div class="flex gap-4"><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs text-gray-500 font-bold">ROAS</p><p class="text-xl font-bold text-brand">7.60</p></div><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs text-gray-500 font-bold">Subs</p><p class="text-xl font-bold">359</p></div></div>
+            </div>
+            <!-- 3 -->
+            <div class="shine-card dark-card p-8 shadow-2xl" data-aos="fade-up">
+                <div class="flex justify-between mb-6"><span class="px-3 py-1 bg-gray-800 text-brand text-xs font-bold rounded-full">E-Commerce</span><i class="fa-solid fa-arrow-trend-up text-brand text-2xl"></i></div>
+                <h3 class="text-2xl font-bold mb-4 text-white">SKINS Compression</h3>
+                <p class="text-gray-400 text-sm mb-8">Rebuilt creatives and tightened ad volume for performance.</p>
+                <div class="flex gap-4"><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs font-bold text-gray-500">Perf.</p><p class="text-xl font-bold text-brand">+193%</p></div><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs font-bold text-gray-500">AOV</p><p class="text-xl font-bold">+17%</p></div></div>
+            </div>
+            <!-- 4 -->
+            <div class="shine-card dark-card p-8 shadow-2xl" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex justify-between mb-6"><span class="px-3 py-1 bg-gray-800 text-brand text-xs font-bold rounded-full">Management</span><i class="fa-solid fa-clock text-brand text-2xl"></i></div>
+                <h3 class="text-2xl font-bold mb-4 text-white">Automatic Scheduling</h3>
+                <p class="text-gray-400 text-sm mb-8">Efficiency setup reducing manual effort by 50% via automation.</p>
+                <div class="flex gap-4"><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs font-bold text-gray-500">Time</p><p class="text-xl font-bold text-brand">50%</p></div><div class="bg-gray-800/50 p-4 rounded-xl flex-1 text-center"><p class="text-xs font-bold text-gray-500">Sync</p><p class="text-xl font-bold">98%</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER COLLABORATION -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 pb-24 text-white">
+        <div class="shine-card dark-card p-10 md:p-14 flex flex-col md:flex-row items-center justify-between relative shadow-2xl">
+            <div class="z-10 mb-8 md:mb-0 md:w-2/3">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">Ready to scale your business?</h2>
+                <p class="text-gray-400 font-medium">Let's build your brand system today.</p>
+            </div>
+            <a href="https://wa.me/6285141220521" target="_blank" class="inline-flex items-center px-10 py-5 bg-brand text-dark font-bold rounded-full hover:scale-105 transition-all text-lg shadow-xl z-20">Start Collaboration <i class="fa-brands fa-whatsapp ml-3 text-2xl"></i></a>
+        </div>
+    </section>
+
+    <!-- EXPERTISE SHOWCASE & MUSIC -->
+    <section class="max-w-6xl mx-auto px-6 pb-24 text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold text-dark mb-12">Expertise Showcase</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Slides S1-S23 -->
+                <div class="swiper-slide"><img src="https://i.postimg.cc/ncP7pzyL/1-20260428-195614-0000.png" alt="S1"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/J42JMnf8/2-20260428-195614-0001.png" alt="S2"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/Vk5jyM5y/3-20260428-195614-0002.png" alt="S3"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/yYb9sdMk/4-20260428-195614-0003.png" alt="S4"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/xT4HnCWw/5-20260428-195614-0004.png" alt="S5"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/RZJtFmmN/6-20260428-195614-0005.png" alt="S6"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/FHkSRvvS/7-20260428-195615-0006.png" alt="S7"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/7ZJz6442/8-20260428-195615-0007.png" alt="S8"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/W1qZ3VVq/9-20260428-195615-0008.png" alt="S9"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/5tcCQrN1/10-20260428-195615-0009.png" alt="S10"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/fbx0cvJh/11-20260428-195615-0010.png" alt="S11"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/43zh61mf/12-20260428-195615-0011.png" alt="S12"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/d08T29L9/13-20260428-195615-0012.png" alt="S13"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/26rL2BZn/14-20260428-195615-0013.png" alt="S14"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/G2dTqsyQ/15-20260428-195615-0014.png" alt="S15"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/9MCwJq7L/16-20260428-195615-0015.png" alt="S16"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/gjBwzSB4/17-20260428-195615-0016.png" alt="S17"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/GtSBL750/18-20260428-195615-0017.png" alt="S18"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/CMvns5LJ/19-20260428-195615-0018.png" alt="S19"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/GhH87RHM/20-20260428-195616-0019.png" alt="S20"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/02bMWvzr/21-20260428-195616-0020.png" alt="S21"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/VLpS2ht6/22-20260428-195618-0021.png" alt="S22"></div>
+                <div class="swiper-slide"><img src="https://i.postimg.cc/g2hwpKys/23-20260428-195618-0022.png" alt="S23"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <!-- MUSIC PLAYER -->
+        <div class="mt-12 flex flex-col items-center">
+            <button id="musicToggle" class="bg-dark text-white px-10 py-5 rounded-full flex items-center gap-4 hover:bg-brand hover:text-dark transition-all shadow-2xl font-bold text-xl">
+                <i class="fa-solid fa-water text-2xl"></i> <span>PLAY PEACEFUL WATER</span>
+            </button>
+            <audio id="audioPlayer" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg"></audio>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t py-10 text-center"><p class="text-xl font-bold">Rendy<span class="text-brand">.</span></p><p class="text-gray-400 text-xs mt-2">&copy; 2026 Abdul Majid Rendy Ramdani.</p></footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <script>
+        AOS.init({ once: true, duration: 800 });
+
+        // --- 1. LIGHT RAIN ---
+        function createRain() {
+            for (let i = 0; i < 40; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'rain-drop';
+                drop.style.left = Math.random() * 100 + 'vw';
+                drop.style.top = Math.random() * -100 + 'vh';
+                drop.style.animation = `rainFall ${Math.random() * 0.4 + 1.2}s linear infinite`;
+                document.body.appendChild(drop);
+            }
+        }
+        const rainStyle = document.createElement('style');
+        rainStyle.innerHTML = `@keyframes rainFall { 0% { transform: translateY(-50px); opacity: 0; } 50% { opacity: 0.3; } 100% { transform: translateY(110vh); opacity: 0; } }`;
+        document.head.appendChild(rainStyle);
+        createRain();
+
+        // --- 2. LIGHTNING ---
+        function triggerLightning() {
+            const flash = document.getElementById('lightning-flash');
+            setTimeout(() => {
+                flash.classList.add('do-flash');
+                setTimeout(() => flash.classList.remove('do-flash'), 600);
+                triggerLightning();
+            }, Math.random() * 8000 + 4000);
+        }
+        triggerLightning();
+
+        // --- 3. RANDOM SHINE SPEED ---
+        document.querySelectorAll('.shine-card').forEach(card => {
+            card.style.setProperty('--speed', (Math.random() * 3 + 3) + 's');
+            card.style.setProperty('--delay', (Math.random() * 5) + 's');
+        });
+
+        // --- 4. DRAGGABLE BALLS ---
+        const bCont = document.getElementById('ball-container');
+        const balls = [];
+        function addBall() {
+            const el = document.createElement('div');
+            el.className = 'soccer-ball'; el.innerHTML = '⚽';
+            bCont.appendChild(el);
+            const d = { 
+                el, x: Math.random()*(window.innerWidth-100), y: Math.random()*200, 
+                vx: 0, vy: 0, size: 60, isDragging: false 
+            };
+            
+            // Interaction logic
+            const onStart = (e) => {
+                d.isDragging = true;
+                const clientX = e.clientX || e.touches[0].clientX;
+                const clientY = e.clientY || e.touches[0].clientY;
+                d.offX = clientX - d.x; d.offY = clientY - d.y;
+            };
+            const onMove = (e) => {
+                if (!d.isDragging) return;
+                const clientX = e.clientX || e.touches[0].clientX;
+                const clientY = e.clientY || e.touches[0].clientY;
+                const newX = clientX - d.offX;
+                const newY = clientY - d.offY;
+                d.vx = (newX - d.x) * 0.5; d.vy = (newY - d.y) * 0.5;
+                d.x = newX; d.y = newY;
+            };
+            const onEnd = () => d.isDragging = false;
+
+            el.addEventListener('mousedown', onStart);
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onEnd);
+            el.addEventListener('touchstart', onStart);
+            window.addEventListener('touchmove', onMove);
+            window.addEventListener('touchend', onEnd);
+
+            balls.push(d);
+        }
+
+        function physLoop() {
+            const h = document.querySelector('section').offsetHeight;
+            balls.forEach(b => {
+                if (!b.isDragging) {
+                    b.x += b.vx; b.y += b.vy;
+                    if (b.x <= 0 || b.x >= window.innerWidth - b.size) b.vx *= -0.8;
+                    if (b.y <= 0 || b.y >= h - b.size) b.vy *= -0.8;
+                    b.vx *= 0.98; b.vy *= 0.98;
+                }
+                b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.x}deg)`;
+            });
+            requestAnimationFrame(physLoop);
+        }
+        addBall(); addBall(); physLoop();
+
+        // --- 5. MUSIC ---
+        const audio = document.getElementById('audioPlayer');
+        const btn = document.getElementById('musicToggle');
+        btn.onclick = () => {
+            if (audio.paused) { 
+                audio.play(); 
+                btn.innerHTML = '<i class="fa-solid fa-pause"></i> <span>PAUSE</span>';
+            } else { 
+                audio.pause(); 
+                btn.innerHTML = '<i class="fa-solid fa-water"></i> <span>PLAY MUSIC</span>';
+            }
+        }
+
+        new Swiper('.mySwiper', {
+            loop: true, slidesPerView: 1, spaceBetween: 30, autoplay: { delay: 4000 },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            breakpoints: { 768: { slidesPerView: 1.2 } }
+        });
+    </script>
+</body>
+</html>
